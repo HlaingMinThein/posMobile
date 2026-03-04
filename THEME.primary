@@ -1,0 +1,46 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createStackNavigator } from '@react-navigation/stack';
+
+// 1. White-Label Theme Configuration (Pulls from your BRAND table)
+const THEME = {
+  primary: '#FF0000', // Update this to your Bonchon Red
+  secondary: '#FFFFFF',
+  background: '#F8F8F8',
+  text: '#1A1A1A',
+  accent: '#FFD700', // Gold for Loyalty points
+};
+
+const Tab = createBottomTabNavigator();
+const Stack = createStackNavigator();
+
+// 2. The Menu Stack (Handles the transition to Product Customizer)
+function MenuStack() {
+  return (
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="MenuMain" component={MenuScreen} />
+      <Stack.Screen name="ProductDetail" component={ProductDetailScreen} />
+    </Stack.Navigator>
+  );
+}
+
+// 3. The Main Navigation Wrapper
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Tab.Navigator
+        screenOptions={{
+          tabBarActiveTintColor: THEME.primary,
+          tabBarInactiveTintColor: 'gray',
+          headerShown: false,
+        }}
+      >
+        <Tab.Screen name="Home" component={HomeScreen} />
+        <Tab.Screen name="Menu" component={MenuStack} />
+        <Tab.Screen name="Cart" component={CartScreen} />
+        <Tab.Screen name="Profile" component={ProfileScreen} />
+      </Tab.Navigator>
+    </NavigationContainer>
+  );
+}
